@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: kubernetes
+  name: kubernetes
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: kubernetes
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: kubernetes
+    spec:
+      containers:
+      - image: gaziwani/kubernetes:latest
+        name: kubernetes
+        ports: 
+          - containerPort: 3000
+        resources: {}
+status: {}
